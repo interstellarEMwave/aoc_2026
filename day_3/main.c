@@ -128,12 +128,13 @@ part_two(U8* input, U32 input_length, U64* result)
 			S32 diff_y = coords[j].y - coords[i].y;
 			
 			if((coords[j].y == coords[i].y)    //Cannot be corner 3 (2)
-			|| (diff_x <= - diff_y)            //Cannor be corner 3 (4)
+			|| (diff_x <= - diff_y)            //Cannot be corner 3 (4)
 			|| ((abs(diff_x) + diff_y)%2 != 0))//Grid aligned rotation doesnt exist
 			{
 				continue; 
 			}
-				
+
+
 			S32 sidelength = diff_y;
 			Coordinate corner_2 = (Coordinate){
 				coords[i].x + (sidelength + diff_x)/2,
@@ -177,6 +178,8 @@ part_two(U8* input, U32 input_length, U64* result)
 	*result = num;
 	return 0;
 }
+
+
 
 U32
 main(U32 argc, U8** argv)

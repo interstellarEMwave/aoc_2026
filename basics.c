@@ -85,3 +85,17 @@ parse_int(U8* arr, U32 arr_length, U32* pos, U32* dest)
 	return 0;
 }
 
+U32
+U32_to_string(U32 in, U8* dest, U32 dest_length)
+{
+	U8* rev = (U8*)malloc(dest_length);
+	U32 i = 0;
+	for(; i < 20 && in > 0; ++i)
+	{
+		rev[i] = in%10;
+		in /= 10;
+	}
+	for(U32 j = 0; j < i; ++j) dest[i-j-1] = rev[j];
+
+	return 0;
+}
